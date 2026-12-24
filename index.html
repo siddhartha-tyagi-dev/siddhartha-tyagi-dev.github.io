@@ -1,188 +1,313 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Portfolio of Siddhartha Tyagi, a senior Android developer with 7+ years of experience building scalable mobile products.">
+    <meta name="author" content="Siddhartha Tyagi">
 
     <title>Siddhartha Tyagi | Senior Android Developer</title>
 
-    <meta name="description"
-        content="Siddhartha Tyagi - Android Developer with 7+ years of experience in Kotlin, Java, Jetpack Compose, MVVM and Clean Architecture.">
-
-    <meta name="author" content="Siddhartha Tyagi">
-
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="site-shell">
+        <header class="site-header" id="top">
+            <nav class="nav container" aria-label="Primary navigation">
+                <a class="brand" href="#home" aria-label="Siddhartha Tyagi home">
+                    <span class="brand-mark" aria-hidden="true">ST</span>
+                    <span class="brand-name">Siddhartha<span>.</span></span>
+                </a>
 
-    <!-- Navigation -->
-    <header>
-        <nav>
-            <h2>Siddhartha Tyagi</h2>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="nav-toggle-line"></span>
+                    <span class="nav-toggle-line"></span>
+                </button>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+                <div class="nav-menu" id="primary-menu">
+                    <a class="nav-link active" href="#home">Home</a>
+                    <a class="nav-link" href="#about">About</a>
+                    <a class="nav-link" href="#experience">Experience</a>
+                    <a class="nav-link" href="#projects">Projects</a>
+                    <a class="nav-link" href="#contact">Contact</a>
+                    <a class="button button-small button-outline" href="assets/resume.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span></a>
+                </div>
+            </nav>
+        </header>
 
-    <!-- Home Section -->
-    <section id="home">
-        <h1>Hi, I'm Siddhartha Tyagi</h1>
+        <main>
+            <section class="hero section" id="home">
+                <div class="container hero-grid">
+                    <div class="hero-copy" data-reveal>
+                        <p class="eyebrow"><span class="eyebrow-dot"></span> Senior Android Developer <span class="eyebrow-separator">/</span> India</p>
+                        <h1>Building mobile experiences that feel <em>effortless.</em></h1>
+                        <p class="hero-intro">I’m Siddhartha, an Android engineer with 7+ years of experience turning complex product ideas into clean, reliable and human-centered applications.</p>
 
-        <h2>Senior Android Developer</h2>
+                        <div class="hero-actions">
+                            <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+                            <a class="button button-ghost" href="mailto:siddhartha.tyagi.dev@gmail.com">Let’s talk <span aria-hidden="true">→</span></a>
+                        </div>
 
-        <p>
-            Android Developer with 7+ years of experience
-            building scalable and user-friendly mobile applications.
-            Specialized in Kotlin, Java, Jetpack Compose,
-            MVVM and Clean Architecture.
-        </p>
+                        <div class="hero-meta" aria-label="Professional highlights">
+                            <div class="hero-meta-item">
+                                <strong>7+</strong>
+                                <span>years shipping Android</span>
+                            </div>
+                            <div class="hero-meta-item">
+                                <strong>3</strong>
+                                <span>Android roles to date</span>
+                            </div>
+                            <div class="hero-meta-item">
+                                <strong>KMP</strong>
+                                <span>cross-platform curious</span>
+                            </div>
+                        </div>
+                    </div>
 
-        <a href="#projects">View My Projects</a>
+                    <div class="hero-visual" data-reveal data-reveal-delay="150" aria-label="Android engineering code illustration">
+                        <div class="visual-glow"></div>
+                        <div class="code-window">
+                            <div class="code-window-bar">
+                                <span class="window-dots"><i></i><i></i><i></i></span>
+                                <span class="window-title">MainActivity.kt</span>
+                                <span class="window-status"><span></span> clean build</span>
+                            </div>
+                            <div class="code-content" aria-hidden="true">
+                                <p><span class="code-line-number">01</span><span class="code-keyword">class</span> <span class="code-type">MainActivity</span> : <span class="code-type">ComponentActivity</span>() {</p>
+                                <p><span class="code-line-number">02</span> &nbsp;&nbsp;<span class="code-keyword">override fun</span> <span class="code-function">onCreate</span>(state: <span class="code-type">Bundle</span>?) {</p>
+                                <p><span class="code-line-number">03</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">setContent</span> {</p>
+                                <p><span class="code-line-number">04</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-type">PortfolioTheme</span> {</p>
+                                <p><span class="code-line-number">05</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">BuildWithPurpose</span>()</p>
+                                <p><span class="code-line-number">06</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</p>
+                                <p><span class="code-line-number">07</span> &nbsp;&nbsp;&nbsp;&nbsp;}</p>
+                                <p><span class="code-line-number">08</span> &nbsp;&nbsp;}</p>
+                                <p><span class="code-line-number">09</span>}</p>
+                            </div>
+                            <div class="code-window-footer">
+                                <span>● Kotlin</span>
+                                <span>Compose ready</span>
+                            </div>
+                        </div>
+                        <div class="floating-note note-top"><span>✦</span> thoughtful by default</div>
+                        <div class="floating-note note-bottom"><span>⌁</span> architecture / intent</div>
+                    </div>
+                </div>
+                <a class="scroll-cue" href="#about" aria-label="Scroll to about section"><span></span> Scroll to explore</a>
+            </section>
 
-        <a href="assets/resume.pdf" target="_blank">
-            Download Resume
-        </a>
-    </section>
+            <section class="about section section-border" id="about">
+                <div class="container about-grid">
+                    <div class="section-heading" data-reveal>
+                        <p class="eyebrow">01 <span>/</span> the short version</p>
+                        <h2>Engineering with a product mindset.</h2>
+                    </div>
+                    <div class="about-copy" data-reveal data-reveal-delay="100">
+                        <p class="lead">I build Android applications that are resilient under the hood and calm on the surface.</p>
+                        <p>My work sits at the intersection of product, design and engineering: shaping architecture, translating intent into interfaces, and keeping teams moving when the details get hard. I’m especially interested in modern Android development with Kotlin, Jetpack Compose and Kotlin Multiplatform.</p>
+                        <div class="principles-grid">
+                            <article class="principle-card">
+                                <span class="principle-number">01</span>
+                                <h3>Clear systems</h3>
+                                <p>MVVM, MVI and Clean Architecture that make change feel manageable.</p>
+                            </article>
+                            <article class="principle-card">
+                                <span class="principle-number">02</span>
+                                <h3>Useful detail</h3>
+                                <p>Interfaces and interactions that support the job users came to do.</p>
+                            </article>
+                            <article class="principle-card">
+                                <span class="principle-number">03</span>
+                                <h3>Steady delivery</h3>
+                                <p>Practical collaboration, testing and release discipline from idea to store.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <h2>About Me</h2>
+            <section class="toolkit section" id="toolkit">
+                <div class="container">
+                    <div class="section-heading section-heading-wide" data-reveal>
+                        <p class="eyebrow">02 <span>/</span> the toolkit</p>
+                        <h2>Built for the full journey.</h2>
+                        <p>From the first screen to the production monitor, these are the tools and patterns I reach for most.</p>
+                    </div>
+                    <div class="skill-groups" data-reveal data-reveal-delay="100">
+                        <div class="skill-group">
+                            <span class="skill-icon">01</span>
+                            <div><h3>Core Android</h3><p>Kotlin · Java · Android SDK · Jetpack Compose · XML · Material Design · Navigation</p></div>
+                        </div>
+                        <div class="skill-group">
+                            <span class="skill-icon">02</span>
+                            <div><h3>Architecture</h3><p>MVVM · MVI · Clean Architecture · ViewModel · Coroutines · Flow · StateFlow</p></div>
+                        </div>
+                        <div class="skill-group">
+                            <span class="skill-icon">03</span>
+                            <div><h3>Data &amp; APIs</h3><p>REST APIs · Retrofit · OkHttp · Room · SQLite · Paging 3 · Kotlin Serialization</p></div>
+                        </div>
+                        <div class="skill-group">
+                            <span class="skill-icon">04</span>
+                            <div><h3>Delivery</h3><p>Hilt · Koin · Firebase · Git · Gradle · GitHub Actions · CI/CD · JUnit</p></div>
+                        </div>
+                        <div class="skill-group">
+                            <span class="skill-icon">05</span>
+                            <div><h3>Multiplatform</h3><p>Kotlin Multiplatform (KMP) · Compose Multiplatform · shared product thinking</p></div>
+                        </div>
+                        <div class="skill-group">
+                            <span class="skill-icon">06</span>
+                            <div><h3>Working style</h3><p>Performance tuning · debugging · code reviews · AI-assisted development · team collaboration</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <p>
-            I am an Android Developer with 7+ years of professional
-            experience in designing, developing and maintaining
-            Android applications.
+            <section class="experience section section-border" id="experience">
+                <div class="container experience-grid">
+                    <div class="section-heading" data-reveal>
+                        <p class="eyebrow">03 <span>/</span> the timeline</p>
+                        <h2>Seven years of making Android better.</h2>
+                    </div>
+                    <div class="timeline" data-reveal data-reveal-delay="100">
+                        <article class="timeline-item current">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta"><span>Nov 2021 — Present</span><span class="status-pill">Current</span></div>
+                                <h3>Associate L3 — Programmer</h3>
+                                <p class="timeline-company">Novus Loyalty <span>· formerly Clavax Technologies</span></p>
+                                <p>Developing and maintaining Android applications with Kotlin and Java; shaping MVVM, MVI and Clean Architecture solutions; building Compose and XML interfaces; and supporting releases through Google Play.</p>
+                                <div class="timeline-tags"><span>Architecture</span><span>Compose</span><span>Production</span></div>
+                            </div>
+                        </article>
+                        <article class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta"><span>Sep 2020 — Oct 2021</span></div>
+                                <h3>Android Developer</h3>
+                                <p class="timeline-company">Designweb Technologies <span>· Noida, India</span></p>
+                                <p>Developed Android applications with Kotlin and Java, integrating REST APIs and Material Design components while improving stability through debugging and issue resolution.</p>
+                            </div>
+                        </article>
+                        <article class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="timeline-meta"><span>Mar 2019 — Jun 2020</span></div>
+                                <h3>Junior Android Developer</h3>
+                                <p class="timeline-company">Webnyxa Technologies <span>· Noida, India</span></p>
+                                <p>Contributed to Android application development, debugging and bug fixing, working with senior developers to improve code quality and reliability.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
 
-            I enjoy building clean, scalable and maintainable
-            applications using modern Android technologies.
+            <section class="projects section" id="projects">
+                <div class="container">
+                    <div class="section-heading projects-heading" data-reveal>
+                        <div>
+                            <p class="eyebrow">04 <span>/</span> selected work</p>
+                            <h2>Products with a reason to exist.</h2>
+                        </div>
+                        <p>Selected Android products and experiments from different corners of the problem space.</p>
+                    </div>
+                    <div class="project-grid" data-reveal data-reveal-delay="100">
+                        <article class="project-card project-card-featured">
+                            <div class="project-card-top"><span class="project-index">01</span><span class="project-type">Open source</span></div>
+                            <h3>Cineverse</h3>
+                            <p>A focused Android project exploring MVVM, MVI and Clean Architecture in a practical, readable codebase.</p>
+                            <div class="project-tags"><span>Kotlin</span><span>Architecture</span><span>Android</span></div>
+                            <a class="project-link" href="https://github.com/siddhartha-tyagi-dev/cineverse-mvvm-clean-architecture" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card-top"><span class="project-index">02</span><span class="project-type">Social impact</span></div>
+                            <h3>TIE-IN</h3>
+                            <p>A social and charity engagement platform connecting fans and influencers through CSnaps, with purchases supporting a chosen charity.</p>
+                            <div class="project-tags"><span>Community</span><span>Payments</span></div>
+                            <a class="project-link" href="https://play.google.com/store/apps/details?id=tiein.org" target="_blank" rel="noopener">View on Google Play <span>↗</span></a>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card-top"><span class="project-index">03</span><span class="project-type">Operations</span></div>
+                            <h3>Taskflo</h3>
+                            <p>A facilities management application designed to support digital workflows and streamline facility-related operations.</p>
+                            <div class="project-tags"><span>Workflows</span><span>Field ops</span></div>
+                            <a class="project-link" href="https://play.google.com/store/apps/details?id=taskflo.com.au" target="_blank" rel="noopener">View on Google Play <span>↗</span></a>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card-top"><span class="project-index">04</span><span class="project-type">Discovery</span></div>
+                            <h3>Wexxle</h3>
+                            <p>An AR and map-based search engine helping users explore locations and find relevant places through location-aware discovery.</p>
+                            <div class="project-tags"><span>Maps</span><span>AR</span></div>
+                            <a class="project-link" href="https://play.google.com/store/apps/details?id=wexxle.android.com" target="_blank" rel="noopener">View on Google Play <span>↗</span></a>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card-top"><span class="project-index">05</span><span class="project-type">Property</span></div>
+                            <h3>AmaRoom</h3>
+                            <p>A rental property platform focused on property discovery and rental-related journeys for prospective renters.</p>
+                            <div class="project-tags"><span>Marketplace</span><span>Discovery</span></div>
+                            <a class="project-link" href="https://play.google.com/store/apps/details?id=com.amaaroom.app" target="_blank" rel="noopener">View on Google Play <span>↗</span></a>
+                        </article>
+                        <article class="project-card">
+                            <div class="project-card-top"><span class="project-index">06</span><span class="project-type">Security</span></div>
+                            <h3>SOVA Guard Tracker</h3>
+                            <p>A security management application supporting guard tracking and operational workflows for security teams.</p>
+                            <div class="project-tags"><span>Tracking</span><span>Operations</span></div>
+                            <a class="project-link" href="https://play.google.com/store/apps/details?id=com.sova.guardtour" target="_blank" rel="noopener">View on Google Play <span>↗</span></a>
+                        </article>
+                    </div>
+                    <p class="projects-note" data-reveal>Also worked on MeinBhiChowkidar, a social location-sharing application. It is no longer available on Google Play.</p>
+                </div>
+            </section>
 
-            Currently exploring Kotlin Multiplatform,
-            Compose Multiplatform and modern software architecture.
-        </p>
-    </section>
+            <section class="education section section-border" id="education">
+                <div class="container education-grid">
+                    <div class="section-heading" data-reveal>
+                        <p class="eyebrow">05 <span>/</span> beyond the code</p>
+                        <h2>Always still learning.</h2>
+                    </div>
+                    <div class="education-list" data-reveal data-reveal-delay="100">
+                        <div class="education-item"><span>2016 — 2018</span><div><h3>Master of Computer Applications</h3><p>Roorkee Institute of Technology, Roorkee · CGPA 7.0/10</p></div></div>
+                        <div class="education-item"><span>2013 — 2016</span><div><h3>Bachelor of Science</h3><p>Gurukula Kangri Vishwavidyalaya, Haridwar · CGPA 6.65/10</p></div></div>
+                        <div class="education-item"><span>Languages</span><div><h3>English · Hindi</h3><p>Open to relocate across India</p></div></div>
+                    </div>
+                </div>
+            </section>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2>Technical Skills</h2>
+            <section class="contact section" id="contact">
+                <div class="container contact-card" data-reveal>
+                    <div class="contact-copy">
+                        <p class="eyebrow">06 <span>/</span> let’s connect</p>
+                        <h2>Have a thoughtful product in mind?</h2>
+                        <p>I’m open to conversations about Android engineering, product collaboration and building things that matter.</p>
+                    </div>
+                    <div class="contact-actions">
+                        <a class="contact-email" href="mailto:siddhartha.tyagi.dev@gmail.com">siddhartha.tyagi.dev@gmail.com <span>↗</span></a>
+                        <div class="social-links">
+                            <a href="https://github.com/siddhartha-tyagi-dev" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+                            <a href="https://linkedin.com/in/siddhartha-tyagi-dev" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+                            <a href="tel:+919599028862">+91 95990 28862 <span>↗</span></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
 
-        <ul>
-            <li>Kotlin</li>
-            <li>Java</li>
-            <li>Android SDK</li>
-            <li>Jetpack Compose</li>
-            <li>MVVM Architecture</li>
-            <li>MVI Architecture</li>
-            <li>Clean Architecture</li>
-            <li>Kotlin Coroutines & Flow</li>
-            <li>Retrofit & OkHttp</li>
-            <li>Room Database</li>
-            <li>Hilt & Koin</li>
-            <li>Kotlin Multiplatform</li>
-            <li>Git & GitHub</li>
-            <li>Firebase</li>
-        </ul>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-        <h2>Professional Experience</h2>
-
-        <div>
-            <h3>Associate L3 – Programmer</h3>
-            <h4>Novus Loyalty | Gurugram</h4>
-            <p>April 2026 – Present</p>
-            <p>
-                Working on Android application development,
-                maintenance and feature implementation.
-            </p>
-        </div>
-
-        <div>
-            <h3>Associate L3 – Programmer</h3>
-            <h4>Clavax Technologies Pvt. Ltd. | Gurugram</h4>
-            <p>November 2021 – March 2026</p>
-            <p>
-                Developed and maintained Android applications
-                using modern Android technologies and architecture.
-            </p>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2>Featured Projects</h2>
-
-        <div>
-            <h3>Cineverse</h3>
-            <p>
-                Android project demonstrating MVVM,
-                MVI and Clean Architecture.
-            </p>
-            <a href="https://github.com/siddhartha-tyagi-dev/cineverse-mvvm-clean-architecture"
-               target="_blank">GitHub</a>
-        </div>
-
-        <div>
-            <h3>TIE-IN</h3>
-            <p>
-                Social and charity engagement platform.
-            </p>
-            <a href="https://tiein.org" target="_blank">
-                Visit Website
-            </a>
-        </div>
-
-        <div>
-            <h3>Taskflo</h3>
-            <p>
-                Facilities management application.
-            </p>
-            <a href="https://taskflo.com.au" target="_blank">
-                Visit Website
-            </a>
-        </div>
-
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-        <h2>Let's Connect</h2>
-
-        <p>Email:
-            <a href="mailto:siddhartha.tyagi.dev@gmail.com">
-                siddhartha.tyagi.dev@gmail.com
-            </a>
-        </p>
-
-        <p>
-            <a href="https://linkedin.com/in/siddhartha-tyagi-dev"
-               target="_blank">LinkedIn</a>
-        </p>
-
-        <p>
-            <a href="https://github.com/siddhartha-tyagi-dev"
-               target="_blank">GitHub</a>
-        </p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>
-            © 2026 Siddhartha Tyagi. All Rights Reserved.
-        </p>
-    </footer>
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <p>© <span id="current-year">2026</span> Siddhartha Tyagi</p>
+                <p>Designed with intent · Built with HTML, CSS &amp; JavaScript</p>
+                <a href="#top" aria-label="Back to top">Back to top ↑</a>
+            </div>
+        </footer>
+    </div>
 
     <script src="script.js"></script>
-
 </body>
+
 </html>
