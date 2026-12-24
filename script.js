@@ -1,66 +1,94 @@
+document.documentElement.classList.add('js-enabled');
+
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.site-header');
-    const navToggle = document.querySelector('.nav-toggle');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = [...document.querySelectorAll('.nav-link')];
+    const menuToggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('.menu');
+    const menuLinks = [...document.querySelectorAll('.menu-link')];
     const sections = [...document.querySelectorAll('main section[id]')];
-    const revealItems = document.querySelectorAll('[data-reveal]');
-    const year = document.querySelector('#current-year');
+    const revealItems = [...document.querySelectorAll('.reveal')];
+    const cursorGlow = document.querySelector('.cursor-glow');
+    const year = document.querySelector('#year');
 
     if (year) year.textContent = new Date().getFullYear();
 
     const closeMenu = () => {
-        navMenu?.classList.remove('open');
-        navToggle?.setAttribute('aria-expanded', 'false');
+        menu?.classList.remove('open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
     };
 
-    navToggle?.addEventListener('click', () => {
-        const isOpen = navMenu?.classList.toggle('open') ?? false;
-        navToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('open') ?? false;
+        menuToggle.setAttribute('aria-expanded', String(open));
     });
 
-    navLinks.forEach((link) => link.addEventListener('click', closeMenu));
-
+    menuLinks.forEach((link) => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeMenu();
     });
 
-    const updateHeader = () => {
-        header?.classList.toggle('scrolled', window.scrollY > 12);
-    };
-
+    const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 18);
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
 
-    const setActiveLink = (id) => {
-        const matchingLink = navLinks.find((link) => link.getAttribute('href') === `#${id}`);
-        if (!matchingLink) return;
-
-        navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-        });
+    const setActive = (id) => {
+        const targetLink = menuLinks.find((link) => link.getAttribute('href') === `#${id}`);
+        if (!targetLink) return;
+        menuLinks.forEach((link) => link.classList.toggle('active', link === targetLink));
     };
 
     if ('IntersectionObserver' in window) {
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) setActiveLink(entry.target.id);
-            });
-        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
-
-        sections.forEach((section) => sectionObserver.observe(section));
-
         const revealObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
             });
         }, { threshold: 0.12 });
 
         revealItems.forEach((item) => revealObserver.observe(item));
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) setActive(entry.target.id);
+            });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+        sections.forEach((section) => sectionObserver.observe(section));
     } else {
         revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+
+    if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
+        window.addEventListener('pointermove', (event) => {
+            cursorGlow.style.left = `${event.clientX}px`;
+            cursorGlow.style.top = `${event.clientY}px`;
+        }, { passive: true });
+    }
+
+    if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const bounds = card.getBoundingClientRect();
+                const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+                const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+                card.style.transform = `perspective(800px) rotateX(${y * -4}deg) rotateY(${x * 5}deg) translateY(-5px)`;
+            });
+            card.addEventListener('pointerleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        document.querySelectorAll('.magnetic').forEach((element) => {
+            element.addEventListener('pointermove', (event) => {
+                const bounds = element.getBoundingClientRect();
+                const x = event.clientX - bounds.left - bounds.width / 2;
+                const y = event.clientY - bounds.top - bounds.height / 2;
+                element.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
+            });
+            element.addEventListener('pointerleave', () => {
+                element.style.transform = '';
+            });
+        });
     }
 });
