@@ -9,8 +9,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealItems = [...document.querySelectorAll('.reveal')];
     const cursorGlow = document.querySelector('.cursor-glow');
     const year = document.querySelector('#year');
+    const contactForm = document.querySelector('#contact-form');
+    const formStatus = document.querySelector('#form-status');
+    const languageLinks = [...document.querySelectorAll('[data-language]')];
+    const language = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+
+    languageLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            window.localStorage.setItem('portfolio-language', link.dataset.language);
+        });
+    });
 
     if (year) year.textContent = new Date().getFullYear();
+
+    contactForm?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const formData = new FormData(contactForm);
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+        const subject = language === 'ru'
+            ? `Запрос с портфолио от ${name}`
+            : `Portfolio enquiry from ${name}`;
+        const body = language === 'ru'
+            ? `Здравствуйте, Сиддхартха,\n\n${message}\n\nИмя: ${name}\nEmail: ${email}`
+            : `Hi Siddhartha,\n\n${message}\n\nName: ${name}\nEmail: ${email}`;
+
+        if (formStatus) formStatus.textContent = language === 'ru'
+            ? 'Открываю почтовое приложение…'
+            : 'Opening your mail app...';
+        window.location.href = `mailto:siddhartha.tyagi.dev@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
 
     const closeMenu = () => {
         menu?.classList.remove('open');

@@ -9,10 +9,31 @@
     <meta name="author" content="Siddhartha Tyagi">
     <title>Siddhartha Tyagi — Senior Android Developer</title>
 
+    <link rel="alternate" hreflang="en" href="https://siddhartha-tyagi-dev.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://siddhartha-tyagi-dev.github.io/ru/">
+    <link rel="alternate" hreflang="x-default" href="https://siddhartha-tyagi-dev.github.io/">
+
+    <script>
+        (() => {
+            const browserLanguages = navigator.languages || [navigator.language || ''];
+            const prefersRussian = browserLanguages.some((language) => language.toLowerCase().startsWith('ru'));
+
+            try {
+                const savedLanguage = window.localStorage.getItem('portfolio-language');
+
+                if (savedLanguage !== 'en' && (savedLanguage === 'ru' || prefersRussian)) {
+                    window.location.replace('ru/');
+                }
+            } catch (error) {
+                if (prefersRussian) window.location.replace('ru/');
+            }
+        })();
+    </script>
+
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -35,6 +56,10 @@
                 <a class="menu-link" href="#about">About</a>
                 <a class="menu-link" href="#contact">Contact</a>
                 <a class="resume-link" href="assets/resume.pdf" target="_blank" rel="noopener">Resume <span>↗</span></a>
+                <span class="language-switcher" aria-label="Language selection">
+                    <a class="language-link active" href="./" data-language="en" lang="en">EN</a>
+                    <a class="language-link" href="ru/" data-language="ru" lang="ru">RU</a>
+                </span>
             </div>
         </nav>
     </header>
@@ -47,11 +72,11 @@
                     <h1 class="reveal reveal-delay-1">Mobile products<br>with <em>quiet power.</em></h1>
                     <p class="hero-summary reveal reveal-delay-2">I build clean, reliable Android experiences with Kotlin, Compose and a product mindset.</p>
                     <div class="hero-actions reveal reveal-delay-3">
-                        <a class="button button-primary magnetic" href="#work">See selected work <span>↗</span></a>
+                        <a class="button button-primary magnetic" href="#work">See projects <span>↗</span></a>
                         <a class="text-link magnetic" href="mailto:siddhartha.tyagi.dev@gmail.com">Let’s talk <span>→</span></a>
                     </div>
                     <div class="hero-stack reveal reveal-delay-4" aria-label="Primary technologies">
-                        <span>Kotlin</span><span>Jetpack Compose</span><span>KMP</span><span>Clean Architecture</span>
+                        <span>Kotlin</span><span>Jetpack Compose</span><span>KMP</span><span>Ktor</span><span>Koin</span>
                     </div>
                 </div>
 
@@ -78,40 +103,40 @@
         <section class="work section" id="work">
             <div class="container">
                 <div class="section-top reveal">
-                    <p class="section-label">01 / SELECTED WORK</p>
-                    <h2>Made to be used.</h2>
-                    <p class="section-note">A few products and experiments from the Android journey.</p>
+                    <p class="section-label">01 / PROJECTS</p>
+                    <h2>Products that shipped.</h2>
+                    <p class="section-note">Android products built for real people, real workflows and real outcomes.</p>
                 </div>
                 <div class="project-grid">
                     <a class="project-card project-card-main reveal tilt-card" href="https://github.com/siddhartha-tyagi-dev/cineverse-mvvm-clean-architecture" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-purple"><span class="visual-orb orb-a"></span><span class="visual-orb orb-b"></span><span class="visual-label">ANDROID / LAB</span><strong>C</strong></div>
-                        <div class="project-info"><div><span class="project-type">OPEN SOURCE</span><h3>Cineverse</h3></div><span class="project-arrow">↗</span></div>
-                        <p>MVVM · MVI · Clean Architecture</p>
+                        <div class="project-visual project-visual-purple"><span class="visual-orb orb-a"></span><span class="visual-orb orb-b"></span><span class="visual-label">ANDROID / OPEN SOURCE</span><span class="cineverse-mark">C</span></div>
+                        <div class="project-info"><div><span class="project-type">ARCHITECTURE LAB</span><h3>Cineverse</h3></div><span class="project-arrow">↗</span></div>
+                        <p>A focused Android project demonstrating a production-minded structure with MVVM, MVI and Clean Architecture. Built as a readable reference for modern Kotlin development.</p>
                     </a>
-                    <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=tiein.org" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-green"><span class="visual-label">SOCIAL IMPACT</span><strong>T</strong></div>
-                        <div class="project-info"><div><span class="project-type">SOCIAL / CHARITY</span><h3>TIE-IN</h3></div><span class="project-arrow">↗</span></div>
-                        <p>Community · Payments</p>
+                    <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=tiein.org&amp;hl=en_IN" target="_blank" rel="noopener">
+                        <div class="project-visual project-visual-green"><span class="visual-label">SOCIAL IMPACT</span><img class="project-logo logo-tiein" src="https://play-lh.googleusercontent.com/uGjeXsBIPs1Vylkqyg-LKEVEruxay2THdURssUrL_9IJBGQbLF8z-hfyjtDs6eyvGanO_nquVpy71FMf_1rcnw=w240-h480" alt="Tie-In Selfie to Selfless app logo"></div>
+                        <div class="project-info"><div><span class="project-type">SOCIAL / CHARITY</span><h3>Tie-In Selfie to Selfless</h3></div><span class="project-arrow">↗</span></div>
+                        <p>A selfless social platform built around CSnaps, connecting fans and influencers through meaningful interactions. Each photo purchase supports the influencer’s chosen charity.</p>
                     </a>
                     <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=taskflo.com.au" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-blue"><span class="visual-label">FIELD OPERATIONS</span><strong>TF</strong></div>
+                        <div class="project-visual project-visual-blue"><span class="visual-label">FIELD OPERATIONS</span><img class="project-logo logo-taskflo" src="assets/taskflo-logo.png" alt="Taskflo logo"></div>
                         <div class="project-info"><div><span class="project-type">WORKFLOWS</span><h3>Taskflo</h3></div><span class="project-arrow">↗</span></div>
-                        <p>Facilities management</p>
+                        <p>A connected facilities platform for maintenance, safety and workforce management. It brings field teams, contractors and operational workflows into one place.</p>
                     </a>
                     <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=wexxle.android.com" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-orange"><span class="visual-label">DISCOVERY</span><strong>W</strong></div>
+                        <div class="project-visual project-visual-orange"><span class="visual-label">DISCOVERY</span><img class="project-logo logo-wexxle" src="assets/wexxle-logo.png" alt="Wexxle logo"></div>
                         <div class="project-info"><div><span class="project-type">AR / MAPS</span><h3>Wexxle</h3></div><span class="project-arrow">↗</span></div>
-                        <p>Location-aware search</p>
+                        <p>An AR and map-based search experience that helps users discover relevant places through location-aware exploration and search.</p>
                     </a>
-                    <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=com.amaaroom.app" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-rose"><span class="visual-label">PROPERTY</span><strong>A</strong></div>
+                    <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=com.amaroom.app&amp;hl=en_IN" target="_blank" rel="noopener">
+                        <div class="project-visual project-visual-rose"><span class="visual-label">PROPERTY</span><img class="project-logo logo-amaroom" src="https://play-lh.googleusercontent.com/p4S5G6W64c-U1ugM31AIykp3XrH4fGNMEZSvRlCesG-hOSaVY7Yw7aMPZ9E-A8Ouqk8=w240-h480" alt="AmaRoom app logo"></div>
                         <div class="project-info"><div><span class="project-type">MARKETPLACE</span><h3>AmaRoom</h3></div><span class="project-arrow">↗</span></div>
-                        <p>Rental property discovery</p>
+                        <p>A rental property platform focused on discovery and rental journeys, connecting property information with prospective renters.</p>
                     </a>
                     <a class="project-card reveal tilt-card" href="https://play.google.com/store/apps/details?id=com.sova.guardtour" target="_blank" rel="noopener">
-                        <div class="project-visual project-visual-cyan"><span class="visual-label">SECURITY</span><strong>S</strong></div>
+                        <div class="project-visual project-visual-cyan"><span class="visual-label">SECURITY</span><img class="project-logo logo-sova" src="https://play-lh.googleusercontent.com/8uPPGfxNnRYT9RZxYEyeytq2v2ahQSXiPqQgYgDLnh_rZgkyqTBCVonaH4BQL0sGdEc=w240-h480" alt="SOVA Guard Tracker app logo"></div>
                         <div class="project-info"><div><span class="project-type">OPERATIONS</span><h3>SOVA Guard</h3></div><span class="project-arrow">↗</span></div>
-                        <p>Tracking · Field workflows</p>
+                        <p>A security operations application for guard tracking, monitoring and field workflows that help teams stay coordinated.</p>
                     </a>
                 </div>
             </div>
@@ -128,7 +153,7 @@
                     <div class="stat-row"><strong>7+</strong><span>years building Android products</span></div>
                     <div class="stat-row"><strong>3</strong><span>roles across product teams</span></div>
                     <div class="stat-row"><strong>∞</strong><span>curiosity for better systems</span></div>
-                    <div class="skill-cloud"><span>Kotlin</span><span>Java</span><span>Compose</span><span>MVVM</span><span>MVI</span><span>Coroutines</span><span>Flow</span><span>Retrofit</span><span>Room</span><span>Hilt</span><span>Firebase</span><span>GitHub Actions</span></div>
+                    <div class="skill-cloud"><span>Kotlin</span><span>Java</span><span>Compose</span><span>KMP</span><span>Ktor</span><span>Koin</span><span>MVVM</span><span>MVI</span><span>Coroutines</span><span>Flow</span><span>Retrofit</span><span>Room</span><span>Hilt</span><span>Firebase</span><span>GitHub Actions</span></div>
                 </div>
             </div>
         </section>
@@ -146,8 +171,49 @@
 
         <section class="contact section" id="contact">
             <div class="container contact-panel reveal">
-                <div><p class="section-label">04 / CONTACT</p><h2>Let’s build<br><em>something useful.</em></h2></div>
-                <div class="contact-right"><a class="contact-email" href="mailto:siddhartha.tyagi.dev@gmail.com">siddhartha.tyagi.dev@gmail.com <span>↗</span></a><div class="contact-links"><a href="https://github.com/siddhartha-tyagi-dev" target="_blank" rel="noopener">GitHub ↗</a><a href="https://linkedin.com/in/siddhartha-tyagi-dev" target="_blank" rel="noopener">LinkedIn ↗</a><a href="tel:+919599028862">+91 95990 28862</a></div></div>
+                <div class="contact-heading">
+                    <p class="section-label">04 / CONTACT</p>
+                    <h2>Let’s talk about your next <em>Android product.</em></h2>
+                    <p>Tell me what you are building, where it is stuck, or where you want it to go. I’ll get back to you directly.</p>
+                    <div class="direct-contact">
+                        <a href="mailto:siddhartha.tyagi.dev@gmail.com" aria-label="Email Siddhartha Tyagi">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="m4 7 8 6 8-6"/></svg>
+                            siddhartha.tyagi.dev@gmail.com
+                        </a>
+                        <a href="tel:+919536053122" aria-label="Call Siddhartha Tyagi">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/></svg>
+                            +91 95360 53122
+                        </a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-row">
+                        <label for="contact-name">Your name</label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="contact-email-input">Your email</label>
+                        <input id="contact-email-input" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="4" placeholder="What are you building?" required></textarea>
+                    </div>
+                    <button class="button button-primary form-submit" type="submit">Send message <span>↗</span></button>
+                    <p class="form-note" id="form-status">Opens your mail app with the message addressed to me.</p>
+                </form>
+
+                <div class="social-preview-grid">
+                    <a class="social-preview" href="https://github.com/siddhartha-tyagi-dev" target="_blank" rel="noopener">
+                        <span class="social-avatar github-avatar"><img src="https://github.com/siddhartha-tyagi-dev.png?size=160" alt="Siddhartha Tyagi GitHub profile"></span>
+                        <span class="social-copy"><small>GITHUB</small><strong>@siddhartha-tyagi-dev</strong><em>Code, projects and experiments <span>↗</span></em></span>
+                    </a>
+                    <a class="social-preview" href="https://linkedin.com/in/siddhartha-tyagi-dev" target="_blank" rel="noopener">
+                        <span class="social-avatar linkedin-avatar">in</span>
+                        <span class="social-copy"><small>LINKEDIN</small><strong>Siddhartha Tyagi</strong><em>Senior Android Developer <span>↗</span></em></span>
+                    </a>
+                </div>
             </div>
         </section>
     </main>
