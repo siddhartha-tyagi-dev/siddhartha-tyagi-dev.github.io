@@ -22,6 +22,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (year) year.textContent = new Date().getFullYear();
 
+    document.querySelectorAll('.project-logo').forEach((logo) => {
+        logo.addEventListener('error', () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'project-fallback';
+            fallback.textContent = logo.dataset.fallback || logo.alt.trim().charAt(0).toUpperCase() || 'P';
+            fallback.setAttribute('aria-label', `${logo.alt} fallback`);
+            logo.replaceWith(fallback);
+        }, { once: true });
+    });
+
     contactForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(contactForm);
