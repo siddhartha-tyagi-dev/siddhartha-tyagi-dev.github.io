@@ -32,6 +32,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { once: true });
     });
 
+    document.querySelectorAll('.company-logo').forEach((logo) => {
+        logo.addEventListener('error', () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'company-fallback';
+            fallback.textContent = logo.dataset.fallback || logo.alt.trim().charAt(0).toUpperCase() || 'C';
+            fallback.setAttribute('aria-label', `${logo.alt} fallback`);
+            logo.replaceWith(fallback);
+        }, { once: true });
+    });
+
     contactForm?.addEventListener('submit', (event) => {
         event.preventDefault();
         const formData = new FormData(contactForm);
